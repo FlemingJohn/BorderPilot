@@ -1,0 +1,27 @@
+{
+  "id": "auth-signup-01",
+  "resource": "auth-signup",
+  "tokenize": {
+    "type": "JWT",
+    "algorithm": "HS256",
+    "custom_claim_fields": ["id"],
+    "expiration": 86400,
+    "encryption_key": "$ENV.JWT_KEY",
+    "property_name": "token"
+  },
+  "actionables": [
+    {
+      "id": 1,
+      "mode": "QUERY",
+      "sql_query": {
+        "query": "INSERT INTO account (name, email, password, company, country, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, $6, $7)",
+        "unique": ["email"],
+        "parameters": ["name", "email", "password", "company", "country", "$DATETIME", "$DATETIME"]
+      },
+      "hashables": [
+        { "property": "password", "algorithm": "BCRYPT", "options": { "rounds_cost": 12 } }
+      ]
+    }
+  ],
+  "returnables": ["id", "name", "email", "token"]
+}
