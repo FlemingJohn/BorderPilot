@@ -24,8 +24,8 @@ const lines = rows.map((r) =>
 );
 
 const sql =
-  "DELETE FROM corridor_rule WHERE origin_country = 'Cote d''Ivoire' AND destination_country = 'Nigeria';\n\n" +
-  "INSERT INTO corridor_rule\n" +
+  "DELETE FROM _rule WHERE origin_country = 'Cote d''Ivoire' AND destination_country = 'Nigeria';\n\n" +
+  "INSERT INTO _rule\n" +
   "  (origin_country, destination_country, hs_chapter, product_category, document_name, issuing_body, phase, is_mandatory, step_order, notes)\n" +
   "VALUES\n" +
   lines.join(",\n") +

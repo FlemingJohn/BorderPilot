@@ -8,7 +8,7 @@
       "id": 1,
       "mode": "QUERY",
       "sql_query": {
-        "query": "SELECT id, reference, product_desc, hs_code, origin_country, destination_country, status, created_at FROM shipment WHERE account_id = $1 ORDER BY created_at DESC",
+        "query": "SELECT id, reference, product_desc, hs_code, origin_country, destination_country, status, created_at FROM _shipment WHERE account_id = $1 ORDER BY created_at DESC",
         "parameters": ["$PROTECTED.id"]
       },
       "returnables": ["id", "reference", "product_desc", "hs_code", "origin_country", "destination_country", "status", "created_at"]

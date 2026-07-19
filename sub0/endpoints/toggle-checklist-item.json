@@ -8,7 +8,7 @@
       "id": 1,
       "mode": "QUERY",
       "sql_query": {
-        "query": "UPDATE checklist_item SET done = $1 WHERE id = $2",
+        "query": "UPDATE _document SET done = $1 WHERE id = $2",
         "parameters": ["done", "item_id"]
       },
       "returnables": ["id"]

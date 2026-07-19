@@ -14,7 +14,7 @@
       "id": 1,
       "mode": "QUERY",
       "sql_query": {
-        "query": "SELECT id, name, email, password FROM account WHERE email = $1",
+        "query": "SELECT id, name, email, password FROM _account WHERE email = $1",
         "parameters": ["email"]
       },
       "verify_hashables": [

@@ -1,6 +1,6 @@
 {
   "id": { "type": "Number", "auto_increment": true, "primary_key": true },
-  "shipment_id": { "type": "Number", "foreign_key": { "of": "shipment", "key": "id" } },
+  "shipment_id": { "type": "Number", "foreign_key": { "of": "_shipment", "key": "id" } },
   "document_name": { "type": "String" },
   "issuing_body": { "type": "String" },
   "phase": { "type": "String" },

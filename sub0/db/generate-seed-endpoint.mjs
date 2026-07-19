@@ -25,9 +25,9 @@ const values = rows
   )
   .join(", ");
 
-const del = "DELETE FROM corridor_rule WHERE origin_country = 'Cote d''Ivoire' AND destination_country = 'Nigeria'";
+const del = "DELETE FROM _rule WHERE origin_country = 'Cote d''Ivoire' AND destination_country = 'Nigeria'";
 const ins =
-  "INSERT INTO corridor_rule (origin_country, destination_country, hs_chapter, product_category, document_name, issuing_body, phase, is_mandatory, step_order, notes) VALUES " +
+  "INSERT INTO _rule (origin_country, destination_country, hs_chapter, product_category, document_name, issuing_body, phase, is_mandatory, step_order, notes) VALUES " +
   values;
 
 const endpoint = {

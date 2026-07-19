@@ -1,6 +1,6 @@
-DELETE FROM corridor_rule WHERE origin_country = 'Cote d''Ivoire' AND destination_country = 'Nigeria';
+DELETE FROM _rule WHERE origin_country = 'Cote d''Ivoire' AND destination_country = 'Nigeria';
 
-INSERT INTO corridor_rule
+INSERT INTO _rule
   (origin_country, destination_country, hs_chapter, product_category, document_name, issuing_body, phase, is_mandatory, step_order, notes)
 VALUES
   ('Cote d''Ivoire', 'Nigeria', '*', 'All products', 'Exporter Registration (Tax ID)', 'Guichet Unique du Commerce Exterieur (GUCE-CI)', 'Origin', true, 10, 'One time registration that gives the exporter a trade identity number.'),

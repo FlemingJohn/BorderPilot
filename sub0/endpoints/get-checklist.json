@@ -8,7 +8,7 @@
       "id": 1,
       "mode": "QUERY",
       "sql_query": {
-        "query": "SELECT id, document_name, issuing_body, phase, step_order, is_mandatory, done FROM checklist_item WHERE shipment_id = $1 ORDER BY step_order",
+        "query": "SELECT id, document_name, issuing_body, phase, step_order, is_mandatory, done FROM _document WHERE shipment_id = $1 ORDER BY step_order",
         "parameters": ["shipment_id"]
       },
       "returnables": ["id", "document_name", "issuing_body", "phase", "step_order", "is_mandatory", "done"]
