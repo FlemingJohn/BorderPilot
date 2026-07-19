@@ -14,12 +14,16 @@ Do the steps in order. If a button name on screen is different from what is writ
 
 ## B. Create the 4 models (paste each file)
 
-In the Sub0 editor, add a model and paste the file's contents. **Do them in this order** (later ones link to earlier ones):
+Model file names must be **lowercase letters only** (Sub0 adds the `_` prefix and `.json` for you). Add each model, type the name, and paste the file's contents. **Do them in this order** (later ones link to earlier ones):
 
-1. `sub0/models/account.json`
-2. `sub0/models/corridor_rule.json`
-3. `sub0/models/shipment.json`
-4. `sub0/models/checklist_item.json`
+| Type this name | Paste this file |
+| --- | --- |
+| `account` | `sub0/models/account.json` |
+| `rule` | `sub0/models/rule.json` |
+| `shipment` | `sub0/models/shipment.json` |
+| `document` | `sub0/models/document.json` |
+
+Sub0 turns these into tables `_account`, `_rule`, `_shipment`, `_document`, which the endpoint SQL already refers to.
 
 ## C. Add your secrets
 
