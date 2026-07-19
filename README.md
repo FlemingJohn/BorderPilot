@@ -24,6 +24,7 @@ BorderPilot turns a plain product description into a clear plan:
 - Backend: Sub0 (models, endpoints, action logic, JWT auth)
 - Database: PostgreSQL provisioned on LingoQL
 - Classification and certificate drafting: Google Gemini, called from a Sub0 HTTPREQUEST endpoint
+- Grounded rule answers: Gemini File Search over the official AfCFTA, ECOWAS and Nigeria Customs documents
 
 ## How LingoQL and Sub0 are used
 
@@ -31,6 +32,7 @@ BorderPilot turns a plain product description into a clear plan:
 - The clearance flow is split into small Sub0 endpoints that the frontend chains: `classify-product`, `clearance-docs`, `draft-certificate`.
 - Gemini is reached through a Sub0 HTTPREQUEST endpoint, so the API key stays on the backend.
 - Auth uses Sub0 JWT tokens, with password hashing on signup and verification on signin.
+- The Ask feature uses a Sub0 endpoint that calls Gemini File Search over the official trade documents, so answers are grounded and can cite the source. See `sub0/rag`.
 - The frontend and the database both run on LingoQL infrastructure.
 
 ## Repository layout

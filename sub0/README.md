@@ -9,6 +9,7 @@ sub0/
   models/        data models (one file per table)
   endpoints/     API endpoints (one file per resource)
   seed/          starter data for the Abidjan to Lagos corridor
+  rag/           one time script that builds the Gemini File Search store
   env.example    the environment variables the backend needs
 ```
 
@@ -18,6 +19,7 @@ Set these in the Sub0 dashboard (never commit real values):
 
 - `JWT_KEY` a long random secret used to sign login tokens
 - `GEMINI_KEY` your Google Gemini API key
+- `RULES_STORE` the Gemini File Search store name printed by the ingest script in `rag`
 
 ## Load order
 
@@ -41,6 +43,7 @@ Set these in the Sub0 dashboard (never commit real values):
 | `add-checklist-item` | protected | store one document row for a shipment |
 | `get-checklist` | protected | list the document rows of a shipment |
 | `toggle-checklist-item` | protected | mark a document as done or not done |
+| `ask-rules` | protected | answer a question grounded in the official trade documents |
 
 ## How a clearance is built
 
