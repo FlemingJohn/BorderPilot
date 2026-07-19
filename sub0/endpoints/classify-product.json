@@ -1,0 +1,25 @@
+{
+  "id": "classify-product-01",
+  "resource": "classify-product",
+  "protected": { "provide_as": "x-access-token", "extract_claims": ["id"] },
+  "tokenize": { "type": "JWT", "algorithm": "HS256", "encryption_key": "$ENV.JWT_KEY" },
+  "actionables": [
+    {
+      "id": 1,
+      "mode": "HTTPREQUEST",
+      "http": {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$ENV.GEMINI_KEY",
+        "method": "POST",
+        "headers": { "Content-Type": "application/json" },
+        "request_body": {
+          "contents": [
+            { "parts": [ { "text": "Classify this product for customs export. Return only JSON with keys hs_code (4 digit string), hs_chapter (2 digit string) and product_category (short label). Product: $PAYLOAD.product_desc" } ] }
+          ],
+          "generationConfig": { "response_mime_type": "application/json" }
+        }
+      },
+      "returnables": ["candidates.0.content.parts.0.text"]
+    }
+  ],
+  "returnables": ["candidates.0.content.parts.0.text"]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "draft-certificate-01",
+  "resource": "draft-certificate",
+  "protected": { "provide_as": "x-access-token", "extract_claims": ["id"] },
+  "tokenize": { "type": "JWT", "algorithm": "HS256", "encryption_key": "$ENV.JWT_KEY" },
+  "actionables": [
+    {
+      "id": 1,
+      "mode": "HTTPREQUEST",
+      "http": {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$ENV.GEMINI_KEY",
+        "method": "POST",
+        "headers": { "Content-Type": "application/json" },
+        "request_body": {
+          "contents": [
+            { "parts": [ { "text": "Draft a clear AfCFTA Rules of Origin certificate for a cross border shipment. Use headings and fill placeholders for exporter and consignee. Product: $PAYLOAD.product_desc. HS code: $PAYLOAD.hs_code. Origin: $PAYLOAD.origin_country. Destination: $PAYLOAD.destination_country. Return plain text only." } ] }
+          ]
+        }
+      },
+      "returnables": ["candidates.0.content.parts.0.text"]
+    }
+  ],
+  "returnables": ["candidates.0.content.parts.0.text"]
+}

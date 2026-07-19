@@ -1,0 +1,17 @@
+{
+  "id": "clearance-docs-01",
+  "resource": "clearance-docs",
+  "protected": { "provide_as": "x-access-token", "extract_claims": ["id"] },
+  "tokenize": { "type": "JWT", "algorithm": "HS256", "encryption_key": "$ENV.JWT_KEY" },
+  "actionables": [
+    {
+      "id": 1,
+      "mode": "QUERY",
+      "sql_query": {
+        "query": "SELECT document_name, issuing_body, phase, step_order, is_mandatory, notes FROM corridor_rule WHERE origin_country = $1 AND destination_country = $2 AND (hs_chapter = $3 OR hs_chapter = '*') ORDER BY step_order",
+        "parameters": ["origin_country", "destination_country", "hs_chapter"]
+      },
+      "returnables": ["document_name", "issuing_body", "phase", "step_order", "is_mandatory", "notes"]
+    }
+  ]
+}
