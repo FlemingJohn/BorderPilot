@@ -4,7 +4,6 @@ import { isDark, toggleTheme } from "../state/theme";
 import { isLoggedIn } from "../state/session";
 import { Icon, BrandMark } from "../components/Icons";
 import { Button } from "../components/Button";
-import { RouteMap } from "../components/RouteMap";
 import { HexHalo } from "../components/HexHalo";
 
 const features = [
@@ -51,7 +50,6 @@ export function Landing() {
             <Button iconRight="arrowRight" onClick={() => navigate(start)}>Start free</Button>
             <Button variant="ghost" onClick={() => navigate("/login")}>Sign in</Button>
           </div>
-          <div className="hero-route"><RouteMap /></div>
         </div>
       </section>
 
