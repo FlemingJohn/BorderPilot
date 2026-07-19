@@ -5,6 +5,7 @@ import { isLoggedIn } from "../state/session";
 import { Icon, BrandMark } from "../components/Icons";
 import { Button } from "../components/Button";
 import { HexHalo } from "../components/HexHalo";
+import { RouteMap } from "../components/RouteMap";
 
 const features = [
   { icon: "box", title: "Map every document", text: "Describe your product and get the exact customs documents for the route, grouped by border phase." },
@@ -51,6 +52,13 @@ export function Landing() {
             <Button variant="ghost" onClick={() => navigate("/login")}>Sign in</Button>
           </div>
         </div>
+      </section>
+
+      <section className="corridor">
+        <p className="eyebrow">The route</p>
+        <h2 className="corridor-title">One corridor, three border phases</h2>
+        <p className="corridor-sub">From Abidjan through Ghana, Togo and Benin to Lagos — every document mapped to where it is needed.</p>
+        <div className="corridor-map"><RouteMap /></div>
       </section>
 
       <section className="features">
