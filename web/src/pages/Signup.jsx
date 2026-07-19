@@ -7,7 +7,7 @@ import { useToast } from "../components/Toast";
 import { Field } from "../components/Field";
 import { Button } from "../components/Button";
 import { BrandMark } from "../components/Icons";
-import { RouteMap } from "../components/RouteMap";
+import { AuthHighlights } from "../components/AuthHighlights";
 import { originCountry } from "../config";
 
 export function Signup() {
@@ -47,9 +47,9 @@ export function Signup() {
     <div className="auth">
       <div className="auth-card">
         <div className="auth-brand"><BrandMark /> BorderPilot</div>
-        <div className="auth-route"><RouteMap legend={false} /></div>
         <h1 className="auth-title">Create your account</h1>
         <p className="auth-sub">Map cross border shipments without the paperwork guesswork.</p>
+        <AuthHighlights />
         <form onSubmit={handleSubmit}>
           <Field label="Full name">
             <input value={form.name} onChange={(e) => update("name", e.target.value)} />

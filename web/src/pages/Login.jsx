@@ -7,7 +7,7 @@ import { useToast } from "../components/Toast";
 import { Field } from "../components/Field";
 import { Button } from "../components/Button";
 import { BrandMark } from "../components/Icons";
-import { RouteMap } from "../components/RouteMap";
+import { AuthHighlights } from "../components/AuthHighlights";
 
 export function Login() {
   const navigate = useNavigate();
@@ -46,9 +46,9 @@ export function Login() {
     <div className="auth">
       <div className="auth-card">
         <div className="auth-brand"><BrandMark /> BorderPilot</div>
-        <div className="auth-route"><RouteMap legend={false} /></div>
         <h1 className="auth-title">Sign in</h1>
         <p className="auth-sub">Welcome back. Pick up where you left off.</p>
+        <AuthHighlights />
         <form onSubmit={handleSubmit}>
           <Field label="Email">
             <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} />
