@@ -1,0 +1,12 @@
+{
+  "name": "borderpilot-rag-ingest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ingest": "node ingest.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^0.3.0"
+  }
+}
