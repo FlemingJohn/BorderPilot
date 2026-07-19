@@ -1,0 +1,14 @@
+{
+  "id": { "type": "Number", "auto_increment": true, "primary_key": true },
+  "user_id": { "type": "Number", "foreign_key": { "of": "_user", "key": "id" } },
+  "reference": { "type": "String", "indexable": true },
+  "product_desc": { "type": "String", "fts": true },
+  "hs_code": { "type": "String", "optional": true },
+  "hs_chapter": { "type": "String", "optional": true },
+  "origin_country": { "type": "String" },
+  "destination_country": { "type": "String" },
+  "certificate_draft": { "type": "JSON_OBJECT", "optional": true },
+  "status": { "type": "String" },
+  "created_at": { "type": "DateTime" },
+  "updated_at": { "type": "DateTime" }
+}

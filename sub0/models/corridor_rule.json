@@ -1,0 +1,13 @@
+{
+  "id": { "type": "Number", "auto_increment": true, "primary_key": true },
+  "origin_country": { "type": "String", "indexable": true },
+  "destination_country": { "type": "String", "indexable": true },
+  "hs_chapter": { "type": "String", "indexable": true },
+  "product_category": { "type": "String", "optional": true },
+  "document_name": { "type": "String", "fts": true },
+  "issuing_body": { "type": "String" },
+  "phase": { "type": "String", "indexable": true },
+  "is_mandatory": { "type": "Boolean" },
+  "step_order": { "type": "Number", "indexable": true },
+  "notes": { "type": "String", "optional": true }
+}

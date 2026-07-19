@@ -1,0 +1,11 @@
+{
+  "id": { "type": "Number", "auto_increment": true, "primary_key": true },
+  "shipment_id": { "type": "Number", "foreign_key": { "of": "shipment", "key": "id" } },
+  "document_name": { "type": "String" },
+  "issuing_body": { "type": "String" },
+  "phase": { "type": "String" },
+  "step_order": { "type": "Number" },
+  "is_mandatory": { "type": "Boolean" },
+  "done": { "type": "Boolean" },
+  "created_at": { "type": "DateTime" }
+}
