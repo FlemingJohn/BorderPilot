@@ -1,0 +1,23 @@
+{
+  "id": "ask-rules-01",
+  "resource": "ask-rules",
+  "protected": { "provide_as": "x-access-token", "extract_claims": ["id"] },
+  "tokenize": { "type": "JWT", "algorithm": "HS256", "encryption_key": "$ENV.JWT_KEY" },
+  "actionables": [
+    {
+      "id": 1,
+      "mode": "HTTPREQUEST",
+      "http": {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$ENV.GEMINI_KEY",
+        "method": "POST",
+        "headers": { "Content-Type": "application/json" },
+        "request_body": {
+          "contents": [ { "parts": [ { "text": "$PAYLOAD.question" } ] } ],
+          "tools": [ { "file_search": { "file_search_store_names": ["$ENV.RULES_STORE"] } } ]
+        }
+      },
+      "returnables": ["candidates.0.content.parts.0.text"]
+    }
+  ],
+  "returnables": ["candidates.0.content.parts.0.text"]
+}
