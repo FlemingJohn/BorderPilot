@@ -6,7 +6,7 @@ import { Loader } from "./Loader";
 
 export function AskRules() {
   const { showError } = useToast();
-  const [question, setQuestion] = useState("");
+  const [question, setQuestion] = useState("What does the ISRT transit document require?");
   const [answer, setAnswer] = useState("");
   const [citations, setCitations] = useState([]);
   const [busy, setBusy] = useState(false);
@@ -34,27 +34,25 @@ export function AskRules() {
   }
 
   return (
-    <div className="ask">
-      <p className="ask-hint">Ask about the trade rules for this route. Answers are grounded in the official AfCFTA, ECOWAS and Nigeria Customs documents.</p>
+    <div>
+      <p className="ask-hint">Answers come from the official AfCFTA, ECOWAS and Nigeria Customs documents, with citations.</p>
       <div className="ask-input">
         <input
           value={question}
-          placeholder="For example: what does the ISRT transit document require?"
+          placeholder="Ask about the trade rules for this route"
           onChange={(e) => setQuestion(e.target.value)}
         />
-        <Button onClick={handleAsk} disabled={busy}>
-          {busy ? "Asking" : "Ask"}
-        </Button>
+        <Button icon="search" onClick={handleAsk} disabled={busy}>{busy ? "Asking" : "Ask"}</Button>
       </div>
       {busy && <Loader label="Searching the documents" />}
       {answer && (
         <div className="ask-answer">
           <p className="ask-text">{answer}</p>
           {citations.length > 0 && (
-            <div className="ask-citations">
-              <span className="ask-citations-title">Sources</span>
+            <div className="ask-cites">
+              <b>Sources</b>
               {citations.map((citation, index) => (
-                <span className="ask-citation" key={index}>
+                <span className="ask-cite" key={index}>
                   {citation.file}{citation.page ? " p" + citation.page : ""}
                 </span>
               ))}

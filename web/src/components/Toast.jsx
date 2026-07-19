@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useState } from "react";
+import { Icon } from "./Icons";
 
 const ToastContext = createContext(null);
 
@@ -13,7 +14,7 @@ export function ToastProvider({ children }) {
     (kind, message) => {
       const id = Date.now() + Math.random();
       setToasts((current) => [...current, { id, kind, message }]);
-      setTimeout(() => remove(id), 4000);
+      setTimeout(() => remove(id), 4200);
     },
     [remove]
   );
@@ -26,8 +27,9 @@ export function ToastProvider({ children }) {
       {children}
       <div className="toast-host">
         {toasts.map((toast) => (
-          <div key={toast.id} className={"toast toast-" + toast.kind} onClick={() => remove(toast.id)}>
-            {toast.message}
+          <div key={toast.id} className={"toast " + toast.kind} onClick={() => remove(toast.id)}>
+            {toast.kind === "success" && <Icon name="check" size={15} stroke={2.2} />}
+            <span>{toast.message}</span>
           </div>
         ))}
       </div>
