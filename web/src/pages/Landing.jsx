@@ -5,6 +5,7 @@ import { isLoggedIn } from "../state/session";
 import { Icon, BrandMark } from "../components/Icons";
 import { Button } from "../components/Button";
 import { RouteMap } from "../components/RouteMap";
+import { HexHalo } from "../components/HexHalo";
 
 const features = [
   { icon: "box", title: "Map every document", text: "Describe your product and get the exact customs documents for the route, grouped by border phase." },
@@ -37,17 +38,21 @@ export function Landing() {
       </header>
 
       <section className="hero">
-        <p className="eyebrow">AfCFTA · Abidjan → Lagos corridor</p>
-        <h1 className="hero-title">Clear the border without the paperwork guesswork.</h1>
-        <p className="hero-sub">
-          A single cross border shipment can need up to 240 documents across 30 agencies. BorderPilot turns a plain product
-          description into the exact documents, a drafted certificate, and live tracking to the border.
-        </p>
-        <div className="hero-cta">
-          <Button iconRight="arrowRight" onClick={() => navigate(start)}>Start free</Button>
-          <Button variant="ghost" onClick={() => navigate("/login")}>Sign in</Button>
+        <HexHalo />
+        <div className="hero-fade" />
+        <div className="hero-inner">
+          <p className="eyebrow">AfCFTA · Abidjan → Lagos corridor</p>
+          <h1 className="hero-title">Clear the border without the paperwork guesswork.</h1>
+          <p className="hero-sub">
+            A single cross border shipment can need up to 240 documents across 30 agencies. BorderPilot turns a plain product
+            description into the exact documents, a drafted certificate, and live tracking to the border.
+          </p>
+          <div className="hero-cta">
+            <Button iconRight="arrowRight" onClick={() => navigate(start)}>Start free</Button>
+            <Button variant="ghost" onClick={() => navigate("/login")}>Sign in</Button>
+          </div>
+          <div className="hero-route"><RouteMap /></div>
         </div>
-        <div className="hero-route"><RouteMap /></div>
       </section>
 
       <section className="features">
