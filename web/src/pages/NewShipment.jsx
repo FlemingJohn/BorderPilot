@@ -8,6 +8,7 @@ import { Button } from "../components/Button";
 import { Loader } from "../components/Loader";
 import { WorkflowGraph } from "../components/WorkflowGraph";
 import { Checklist } from "../components/Checklist";
+import { AskRules } from "../components/AskRules";
 import { originCountry, destinationOptions } from "../config";
 
 export function NewShipment() {
@@ -182,6 +183,11 @@ export function NewShipment() {
               value={certificate}
               onChange={(e) => setCertificate(e.target.value)}
             />
+          </section>
+
+          <section className="panel">
+            <h2 className="panel-title">Ask about the rules</h2>
+            <AskRules />
           </section>
 
           <div className="page-actions">

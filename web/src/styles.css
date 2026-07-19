@@ -457,6 +457,61 @@ textarea {
   50% { transform: scale(1); opacity: 1; }
 }
 
+.ask-hint {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.ask-input {
+  display: flex;
+  gap: 10px;
+}
+
+.ask-input input {
+  flex: 1;
+}
+
+.ask-answer {
+  margin-top: 16px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.ask-text {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.ask-citations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.ask-citations-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ink-soft);
+}
+
+.ask-citation {
+  font-size: 12px;
+  background: rgba(14, 124, 102, 0.1);
+  color: var(--brand-dark);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
 .toast-host {
   position: fixed;
   top: 20px;
