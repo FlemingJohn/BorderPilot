@@ -13,8 +13,9 @@
         "headers": { "Content-Type": "application/json" },
         "request_body": {
           "contents": [
-            { "parts": [ { "text": "Draft a clear AfCFTA Rules of Origin certificate for a cross border shipment. Use headings and fill placeholders for exporter and consignee. Product: $PAYLOAD.product_desc. HS code: $PAYLOAD.hs_code. Origin: $PAYLOAD.origin_country. Destination: $PAYLOAD.destination_country. Return plain text only." } ] }
-          ]
+            { "parts": [ { "text": "Draft a clear AfCFTA rules of origin certificate for a cross border shipment, following the structure and wording used in the AfCFTA Rules of Origin Manual. Use headings and fill placeholders for exporter and consignee. Product: $PAYLOAD.product_desc. HS code: $PAYLOAD.hs_code. Origin: $PAYLOAD.origin_country. Destination: $PAYLOAD.destination_country. Return plain text only." } ] }
+          ],
+          "tools": [ { "file_search": { "file_search_store_names": ["$ENV.RULES_STORE"] } } ]
         }
       },
       "returnables": ["candidates.0.content.parts.0.text"]
