@@ -1,0 +1,17 @@
+{
+  "id": "save-shipment-01",
+  "resource": "save-shipment",
+  "protected": { "provide_as": "x-access-token", "extract_claims": ["id"] },
+  "tokenize": { "type": "JWT", "algorithm": "HS256", "encryption_key": "$ENV.JWT_KEY" },
+  "actionables": [
+    {
+      "id": 1,
+      "mode": "QUERY",
+      "sql_query": {
+        "query": "INSERT INTO shipment (account_id, reference, product_desc, hs_code, hs_chapter, origin_country, destination_country, certificate_draft, status, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING id",
+        "parameters": ["$PROTECTED.id", "$GENERATOR.NANOID", "product_desc", "hs_code", "hs_chapter", "origin_country", "destination_country", "certificate_draft", "status", "$DATETIME", "$DATETIME"]
+      },
+      "returnables": ["id"]
+    }
+  ]
+}

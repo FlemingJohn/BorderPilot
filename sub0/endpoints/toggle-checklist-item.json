@@ -1,0 +1,17 @@
+{
+  "id": "toggle-checklist-item-01",
+  "resource": "toggle-checklist-item",
+  "protected": { "provide_as": "x-access-token", "extract_claims": ["id"] },
+  "tokenize": { "type": "JWT", "algorithm": "HS256", "encryption_key": "$ENV.JWT_KEY" },
+  "actionables": [
+    {
+      "id": 1,
+      "mode": "QUERY",
+      "sql_query": {
+        "query": "UPDATE checklist_item SET done = $1 WHERE id = $2",
+        "parameters": ["done", "item_id"]
+      },
+      "returnables": ["id"]
+    }
+  ]
+}

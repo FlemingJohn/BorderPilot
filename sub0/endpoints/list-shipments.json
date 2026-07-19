@@ -1,0 +1,17 @@
+{
+  "id": "list-shipments-01",
+  "resource": "list-shipments",
+  "protected": { "provide_as": "x-access-token", "extract_claims": ["id"] },
+  "tokenize": { "type": "JWT", "algorithm": "HS256", "encryption_key": "$ENV.JWT_KEY" },
+  "actionables": [
+    {
+      "id": 1,
+      "mode": "QUERY",
+      "sql_query": {
+        "query": "SELECT id, reference, product_desc, hs_code, origin_country, destination_country, status, created_at FROM shipment WHERE account_id = $1 ORDER BY created_at DESC",
+        "parameters": ["$PROTECTED.id"]
+      },
+      "returnables": ["id", "reference", "product_desc", "hs_code", "origin_country", "destination_country", "status", "created_at"]
+    }
+  ]
+}

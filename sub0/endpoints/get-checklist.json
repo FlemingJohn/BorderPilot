@@ -1,0 +1,17 @@
+{
+  "id": "get-checklist-01",
+  "resource": "get-checklist",
+  "protected": { "provide_as": "x-access-token", "extract_claims": ["id"] },
+  "tokenize": { "type": "JWT", "algorithm": "HS256", "encryption_key": "$ENV.JWT_KEY" },
+  "actionables": [
+    {
+      "id": 1,
+      "mode": "QUERY",
+      "sql_query": {
+        "query": "SELECT id, document_name, issuing_body, phase, step_order, is_mandatory, done FROM checklist_item WHERE shipment_id = $1 ORDER BY step_order",
+        "parameters": ["shipment_id"]
+      },
+      "returnables": ["id", "document_name", "issuing_body", "phase", "step_order", "is_mandatory", "done"]
+    }
+  ]
+}
