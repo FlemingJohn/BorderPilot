@@ -6,6 +6,8 @@ import { saveSession } from "../state/session";
 import { useToast } from "../components/Toast";
 import { Field } from "../components/Field";
 import { Button } from "../components/Button";
+import { BrandMark } from "../components/Icons";
+import { RouteMap } from "../components/RouteMap";
 
 export function Login() {
   const navigate = useNavigate();
@@ -32,7 +34,7 @@ export function Login() {
       }
       saveSession(result.token, { id: result.id, name: result.name, email: result.email });
       showSuccess("Signed in.");
-      navigate("/");
+      navigate("/app");
     } catch (error) {
       showError(error.message);
     } finally {
@@ -43,8 +45,10 @@ export function Login() {
   return (
     <div className="auth">
       <div className="auth-card">
+        <div className="auth-brand"><BrandMark /> BorderPilot</div>
+        <div className="auth-route"><RouteMap legend={false} /></div>
         <h1 className="auth-title">Sign in</h1>
-        <p className="auth-subtitle">Welcome back to BorderPilot.</p>
+        <p className="auth-sub">Welcome back. Pick up where you left off.</p>
         <form onSubmit={handleSubmit}>
           <Field label="Email">
             <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} />
@@ -52,13 +56,9 @@ export function Login() {
           <Field label="Password">
             <input type="password" value={form.password} onChange={(e) => update("password", e.target.value)} />
           </Field>
-          <Button type="submit" disabled={busy}>
-            {busy ? "Signing in" : "Sign in"}
-          </Button>
+          <Button type="submit" disabled={busy}>{busy ? "Signing in" : "Sign in"}</Button>
         </form>
-        <p className="auth-switch">
-          New here? <Link to="/signup">Create an account</Link>
-        </p>
+        <p className="auth-switch">New here? <Link to="/signup">Create an account</Link></p>
       </div>
     </div>
   );

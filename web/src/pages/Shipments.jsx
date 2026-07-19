@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { listShipments } from "../api/shipments";
 import { useToast } from "../components/Toast";
 import { Loader } from "../components/Loader";
+import { Button } from "../components/Button";
 
 export function Shipments() {
   const navigate = useNavigate();
@@ -28,40 +29,31 @@ export function Shipments() {
     };
   }, [showError]);
 
-  if (loading) {
-    return (
-      <div className="page">
-        <Loader label="Loading your shipments" />
-      </div>
-    );
-  }
-
   return (
-    <div className="page">
-      <section className="panel">
-        <h1 className="page-title">My shipments</h1>
-        {shipments.length === 0 ? (
-          <p className="muted">No shipments saved yet. Plan one from the New shipment page.</p>
-        ) : (
-          <div className="shipment-list">
-            {shipments.map((shipment) => (
-              <button
-                key={shipment.id}
-                className="shipment-card"
-                onClick={() => navigate("/shipments/" + shipment.id)}
-              >
-                <span className="shipment-product">{shipment.product_desc}</span>
-                <span className="shipment-route">
-                  {shipment.origin_country} to {shipment.destination_country}
-                </span>
-                <span className="shipment-meta">
-                  HS {shipment.hs_code || "n/a"} - {shipment.status}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-      </section>
-    </div>
+    <section className="panel">
+      <h1 className="h1">My shipments</h1>
+      {loading ? (
+        <Loader label="Loading your shipments" />
+      ) : shipments.length === 0 ? (
+        <div style={{ marginTop: 10 }}>
+          <p className="muted" style={{ marginBottom: 14 }}>No shipments saved yet. Map your first one.</p>
+          <Button iconRight="arrowRight" onClick={() => navigate("/app")}>New shipment</Button>
+        </div>
+      ) : (
+        <div className="ship-grid" style={{ marginTop: 14 }}>
+          {shipments.map((shipment) => (
+            <button key={shipment.id} className="ship-card" onClick={() => navigate("/shipments/" + shipment.id)}>
+              <div className="ship-top">
+                <span className="ship-p">{shipment.product_desc}</span>
+                <span className="badge">{shipment.status || "draft"}</span>
+              </div>
+              <span className="ship-r">
+                {shipment.origin_country} → {shipment.destination_country} · HS {shipment.hs_code || "—"}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
