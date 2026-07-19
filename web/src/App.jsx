@@ -1,6 +1,7 @@
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { Nav } from "./components/Nav";
 import { isLoggedIn } from "./state/session";
+import { Landing } from "./pages/Landing";
 import { Login } from "./pages/Login";
 import { Signup } from "./pages/Signup";
 import { NewShipment } from "./pages/NewShipment";
@@ -12,22 +13,23 @@ function ProtectedLayout() {
     return <Navigate to="/login" replace />;
   }
   return (
-    <div className="app">
+    <>
       <Nav />
-      <main className="app-main">
+      <main className="main">
         <Outlet />
       </main>
-    </div>
+    </>
   );
 }
 
 export function App() {
   return (
     <Routes>
+      <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
       <Route element={<ProtectedLayout />}>
-        <Route path="/" element={<NewShipment />} />
+        <Route path="/app" element={<NewShipment />} />
         <Route path="/shipments" element={<Shipments />} />
         <Route path="/shipments/:id" element={<ShipmentDetail />} />
       </Route>
