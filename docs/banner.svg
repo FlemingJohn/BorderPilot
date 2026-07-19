@@ -1,0 +1,57 @@
+<svg width="1280" height="360" viewBox="0 0 1280 360" xmlns="http://www.w3.org/2000/svg" font-family="'Archivo','Segoe UI',system-ui,sans-serif">
+  <rect width="1280" height="360" fill="#f8faf5"/>
+  <rect x="8" y="8" width="1264" height="344" fill="none" stroke="#151914" stroke-width="2" rx="3"/>
+
+  <g fill="none" stroke="#608700" stroke-width="2" opacity="0.16">
+    <polygon points="1086,60 1107,72 1107,96 1086,108 1065,96 1065,72"/>
+    <polygon points="1128,84 1149,96 1149,120 1128,132 1107,120 1107,96"/>
+    <polygon points="1086,108 1107,120 1107,144 1086,156 1065,144 1065,120"/>
+    <polygon points="1044,84 1065,96 1065,120 1044,132 1023,120 1023,96"/>
+  </g>
+
+  <g transform="translate(56,54)">
+    <rect x="0" y="0" width="52" height="52" rx="4" fill="#608700" opacity="0.14"/>
+    <path d="M12 33 L24 22 L33 28 L42 16" fill="none" stroke="#608700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="42" cy="16" r="4.5" fill="#b8f52f"/>
+    <circle cx="12" cy="33" r="4" fill="#608700"/>
+  </g>
+
+  <text x="128" y="98" font-size="56" font-weight="700" letter-spacing="-1.5" fill="#151914">BorderPilot</text>
+  <text x="130" y="132" font-size="14" font-weight="700" letter-spacing="3.5" fill="#608700">AFCFTA CUSTOMS-CLEARANCE COPILOT &#183; ABIDJAN TO LAGOS</text>
+  <text x="130" y="182" font-size="25" fill="#667064">From product to border, zero paperwork guesswork.</text>
+
+  <g font-family="'JetBrains Mono',ui-monospace,monospace" font-size="14" fill="#151914">
+    <rect x="946" y="176" width="272" height="34" rx="2" fill="#eef1ea" stroke="#cbd0c5"/>
+    <text x="1082" y="198" text-anchor="middle" letter-spacing="1">LingoQL &#183; Sub0 &#183; Gemini</text>
+  </g>
+
+  <g>
+    <line x1="80" y1="286" x2="1200" y2="286" stroke="#cbd0c5" stroke-width="5" stroke-linecap="round"/>
+    <line x1="80" y1="286" x2="1200" y2="286" stroke="#608700" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11" opacity="0.6"/>
+
+    <g stroke="#8a938a" stroke-width="1.5" stroke-dasharray="3 3">
+      <line x1="220" y1="274" x2="220" y2="298"/>
+      <line x1="500" y1="274" x2="500" y2="298"/>
+      <line x1="740" y1="274" x2="740" y2="298"/>
+      <line x1="980" y1="274" x2="980" y2="298"/>
+    </g>
+
+    <g font-size="14" font-weight="600" fill="#151914" text-anchor="middle">
+      <text x="80" y="266">Abidjan</text>
+      <text x="360" y="266">Accra</text>
+      <text x="620" y="266">Lom&#233;</text>
+      <text x="760" y="266">Cotonou</text>
+      <text x="1200" y="266">Lagos</text>
+    </g>
+    <g font-size="10" letter-spacing="1.5" fill="#667064" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,monospace">
+      <text x="80" y="316">ORIGIN</text>
+      <text x="1200" y="316">DESTINATION</text>
+    </g>
+
+    <circle cx="360" cy="286" r="6" fill="#f8faf5" stroke="#608700" stroke-width="3"/>
+    <circle cx="620" cy="286" r="6" fill="#f8faf5" stroke="#608700" stroke-width="3"/>
+    <circle cx="760" cy="286" r="6" fill="#f8faf5" stroke="#608700" stroke-width="3"/>
+    <circle cx="80" cy="286" r="9" fill="#b8f52f" stroke="#608700" stroke-width="3"/>
+    <circle cx="1200" cy="286" r="9" fill="#b8f52f" stroke="#608700" stroke-width="3"/>
+  </g>
+</svg>
