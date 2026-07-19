@@ -99,10 +99,14 @@ Each model matches a file in `sub0/models/`. Field reference below.
 
 ## Step 4 — Set environment variables in Sub0
 
-Add these in the Sub0 project settings (never commit real values):
-- [ ] `JWT_KEY` = your long random string
+Variables live in the Sub0 dashboard, not a file. Open them via the **3 dots** at the top of your project, then **Manage Project**, then next to **Custom Variables** click the **+** button. Add each name and value and save.
+
+- [ ] `DATABASE_URL` = your LingoQL PostgreSQL connection string (if the project setup in Step 2 already asked for the database, that connection is handled and you can skip this one)
+- [ ] `JWT_KEY` = a long random string
 - [ ] `GEMINI_KEY` = your Gemini API key
-- [ ] `RULES_STORE` = leave blank for now, you fill it in Step 6
+- [ ] `RULES_STORE` = leave blank for now, fill it in Step 6
+
+Endpoints reference these as `$ENV.NAME` (for example `$ENV.GEMINI_KEY`). Keep secrets here, never in the endpoint JSON.
 
 ---
 
@@ -128,12 +132,17 @@ Create one endpoint per file in `sub0/endpoints/`. Paste the JSON (or rebuild it
 
 ## Step 6 — Seed the corridor_rule table
 
-Load the rows from `sub0/seed/corridor_rules.abidjan-lagos.json` into the `corridor_rule` table. Use whichever Sub0 offers:
-- an import or bulk insert in the table view, or
-- run inserts against the Postgres database directly, or
-- call the API once per row.
+LingoQL has no SQL console, so seed through a Sub0 endpoint. `sub0/endpoints/seed-corridor.json` is a one-shot endpoint that clears and inserts all 23 corridor rows with a single bulk query.
 
-There are 23 rows (14 shared base documents plus 9 product specific ones).
+1. Create the `seed-corridor` endpoint from that file, the same way as any other endpoint.
+2. Call it once:
+   ```
+   curl -X POST https://your-sub0-base-url/seed-corridor
+   ```
+3. Confirm the `corridor_rule` table now holds 23 rows (14 shared base documents plus 9 product specific ones).
+4. Optional but tidy: delete the `seed-corridor` endpoint afterwards so it cannot be called again.
+
+If you edit the seed JSON, regenerate this endpoint with `node sub0/db/generate-seed-endpoint.mjs`.
 
 ### Build the File Search store (for ask-rules and the grounded certificate)
 

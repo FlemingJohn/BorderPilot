@@ -1,12 +1,18 @@
 # Seeding the database
 
-Two ways to load the 23 Abidjan to Lagos corridor rules into the `corridor_rule` table. Do either one **after** the `corridor_rule` model exists in Sub0 (creating the model creates the table).
+Load the 23 Abidjan to Lagos corridor rules into the `corridor_rule` table **after** the `corridor_rule` model exists in Sub0 (creating the model creates the table).
 
-## Option A — SQL console (most reliable)
+## Option A — Sub0 seed endpoint (recommended, no console needed)
 
-Open the SQL console for your LingoQL PostgreSQL database (or use `psql`) and run the contents of `seed.sql`. It clears any existing Cote d'Ivoire to Nigeria rows first, then inserts all 23, so it is safe to run again.
+LingoQL has no SQL console, so seed through Sub0. `../endpoints/seed-corridor.json` is a one-shot endpoint that clears and bulk inserts all 23 rows. Create it like any endpoint, then call it once:
 
-## Option B — from a machine that can reach the database
+```
+curl -X POST https://your-sub0-base-url/seed-corridor
+```
+
+Delete the endpoint afterwards if you want. Regenerate it after editing the seed JSON with `node generate-seed-endpoint.mjs`.
+
+## Option B — direct connection (only if your machine can reach the database)
 
 ```
 cd sub0/db
@@ -14,7 +20,7 @@ npm install
 node seed-db.mjs "postgresql://user:pass@host:port/db"
 ```
 
-Note: LingoQL's public endpoint fronts PostgreSQL through a proxy, so a plain client may not connect from every environment. If it does not, use Option A.
+LingoQL's public endpoint fronts PostgreSQL through a proxy, so a plain client may not connect from every environment. If it does not, use Option A. `seed.sql` is also here if you ever get a real SQL console.
 
 ## Regenerating seed.sql
 
