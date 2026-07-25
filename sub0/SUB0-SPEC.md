@@ -10,12 +10,17 @@ Paste this whole document into Sub0 AI. It contains every model file, every ABI 
 
 ## Environment variables
 
-| Name | Value |
-| --- | --- |
-| `JWT_KEY` | a long random secret used to sign login tokens |
-| `GEMINI_KEY` | a Google Gemini API key |
-| `RULES_STORE` | the Gemini File Search store name, e.g. `fileSearchStores/borderpilot-rules-xxxx` (may be left empty at first) |
-| `DATABASE_URL` | the PostgreSQL connection string, only if the project setup did not already connect the database |
+Add these in the Env section. Format is `KEY=value` with no quotes and no spaces around the `=`. Do not add a variable with an empty value.
+
+```
+JWT_KEY=replace_with_a_long_random_secret
+GEMINI_KEY=replace_with_your_gemini_key
+```
+
+Add these two later, once you have their values (an empty value is rejected):
+
+- `RULES_STORE` = the Gemini File Search store name from the ingest script, e.g. `fileSearchStores/borderpilot-rules-xxxx`
+- `DATABASE_URL` = the PostgreSQL connection string, only if the project setup did not already connect the database
 
 ---
 
